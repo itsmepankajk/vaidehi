@@ -1,0 +1,42 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Creates two equal columns */
+  gap: 15px;
+  margin: 20px 0;
+  justify-items: center;
+}
+
+.photo-polaroid {
+  background: white;
+  padding: 10px 10px 25px 10px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 150px;
+  transition: transform 0.3s ease;
+
+  /* This gives them a "scattered" look */
+  &:nth-child(odd) { transform: rotate(-4deg); }
+  &:nth-child(even) { transform: rotate(4deg); }
+
+  &:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+  }
+
+  img {
+    width: 100%;
+    height: 120px; /* Adjusted height for 2x2 grid */
+    object-fit: cover;
+    border-radius: 2px;
+  }
+}
+
+/* On very small phones, keep them in 2 columns but smaller */
+@media (max-width: 380px) {
+  .gallery {
+    gap: 8px;
+  }
+  .photo-polaroid img {
+    height: 90px;
+  }
+}

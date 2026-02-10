@@ -1,0 +1,19 @@
+<div *ngIf="stage === 'accepted'" class="card expanded-card fade-in">
+  <span class="emoji">💖</span>
+  <h2>It's a Date, Vaidehi!</h2>
+
+  <div class="gallery">
+    <div *ngFor="let photo of photos; let i = index" class="photo-polaroid">
+      <img [src]="photo" alt="Our Memory {{i + 1}}">
+    </div>
+  </div>
+
+  <div class="details">
+    <p>Prepare for:</p>
+    <ul class="agreement-list">
+      <li>Unlimited cuddles</li>
+      <li>Lifetime supply of bad puns</li>
+      <li>Mutual pizza stealing rights</li>
+    </ul>
+  </div>
+</div>
